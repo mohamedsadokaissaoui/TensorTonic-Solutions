@@ -6,5 +6,11 @@ def rename_columns(data: dict, rename_map: dict) -> dict:
     """
     df = pd.DataFrame(data)
     df = df.rename(columns=rename_map)
+    
+
+    
+
+
+    
     return df.to_dict("list")
     
