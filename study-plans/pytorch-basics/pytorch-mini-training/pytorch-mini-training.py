@@ -5,7 +5,6 @@ def train_epoch(model: nn.Module, dataloader: torch.utils.data.DataLoader, crite
     """
     Returns the mean batch loss as a Python float.
     """
-    device="cpu"
     model.train()
     Loss=0  
     n=len(dataloader)
@@ -13,10 +12,8 @@ def train_epoch(model: nn.Module, dataloader: torch.utils.data.DataLoader, crite
         # Clears gradients from the previous iteration
         optimizer.zero_grad()
         # transfer data to cpu 
-        x_b=x_b.to(device)
-        y_b=y_b.to(device)
         # forward pass 
-        output=model(x_b).to(device)
+        output=model(x_b)
         # compute the loss function 
         L_b=criterion(output,y_b)
         # sum the loss over the number of batchs 
